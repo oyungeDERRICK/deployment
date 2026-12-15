@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crave Lane | Snacks, fast food, desserts & drinks delivered</title>
+<meta name="description" content="Order fancy snacks, burgers, desserts and drinks for delivery. Pay on delivery, order in a few taps via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf5ea;--orange:#e8590c;--orange-d:#c24607;--black:#17120e;--white:#fff;--gold:#c9a24a;--muted:#6e645a;--r:20px;--sh:0 10px 30px rgba(23,18,14,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--black);line-height:1.6}
+h1,h2,h3,.logo{font-family:'Fraunces',serif}
+a{color:inherit}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:1rem;padding:.8rem 5%;background:rgba(23,18,14,.92);backdrop-filter:blur(10px);color:var(--white)}
+.logo{font-size:1.6rem;font-weight:800;text-decoration:none;margin-right:auto}
+.logo span{color:var(--gold)}
+.nav nav{display:flex;gap:1.6rem}
+.nav nav a{text-decoration:none;font-weight:500;opacity:.85;transition:.2s}
+.nav nav a:hover{opacity:1;color:var(--gold)}
+.cart-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:.5rem 1rem;cursor:pointer;font-weight:700;transition:.2s}
+.cart-btn:hover{background:var(--orange-d)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:7rem 5% 4rem;color:#fff;
+  background:linear-gradient(100deg,rgba(23,18,14,.88) 30%,rgba(23,18,14,.35)),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=70') center/cover,#2a1a10}
+.hero-in{max-width:640px;animation:rise .9s ease both}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;font-weight:800;margin-bottom:1.2rem}
+.hero p{font-size:1.15rem;opacity:.9;margin-bottom:2rem;max-width:520px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+.btn{display:inline-block;background:var(--orange);color:#fff;border:2px solid var(--orange);padding:.85rem 1.8rem;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;transition:.25s;margin:0 .5rem .5rem 0}
+.btn:hover{background:var(--orange-d);border-color:var(--orange-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:var(--black)}
+.btn.ghost.dark{color:var(--black);border-color:var(--black)}
+.btn.ghost.dark:hover{background:var(--black);color:#fff}
+.btn.full{width:100%;text-align:center;margin:.4rem 0 0}
+
+.sec{padding:5rem 5%;max-width:1280px;margin:auto}
+.sec h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:2rem}
+.sec h2::after{content:"";display:block;width:64px;height:4px;background:var(--gold);border-radius:4px;margin-top:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.6rem}
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(23,18,14,.16)}
+.card .ph{height:180px;background:linear-gradient(135deg,#ffd9b8,#f5a35c);display:grid;place-items:center;font-size:4rem;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover img{transform:scale(1.07)}
+.card .bd{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card h3{font-size:1.15rem}
+.card p{color:var(--muted);font-size:.92rem;flex:1}
+.price{color:var(--orange-d);font-weight:700;font-size:1.1rem}
+.badge{position:absolute;margin:.7rem;background:var(--gold);color:var(--black);font-size:.75rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;z-index:1}
+.card{position:relative}
+.buy{display:flex;gap:.6rem;align-items:center;margin-top:.4rem}
+.qty{display:flex;align-items:center;border:1.5px solid #e6dccb;border-radius:999px}
+.qty button{width:32px;height:32px;border:0;background:none;font-size:1.1rem;cursor:pointer;border-radius:50%}
+.qty button:hover{background:var(--cream)}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.add{flex:1;background:var(--black);color:#fff;border:0;border-radius:999px;padding:.55rem .8rem;font-weight:700;cursor:pointer;transition:.2s}
+.add:hover{background:var(--orange)}
+
+.tools{display:grid;gap:1rem;margin-bottom:2rem}
+#search{width:100%;max-width:480px;padding:.9rem 1.3rem;border-radius:999px;border:1.5px solid #e6dccb;background:#fff}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap}
+.chip{padding:.5rem 1.2rem;border-radius:999px;border:1.5px solid var(--black);background:transparent;cursor:pointer;font-weight:500;transition:.2s}
+.chip.on,.chip:hover{background:var(--black);color:#fff}
+.empty{color:var(--muted);padding:2rem 0}
+
+.offers{max-width:none;background:var(--black);color:#fff}
+.offers>*{max-width:1180px;margin-inline:auto}
+.offer-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
+.offer{background:#fff;color:var(--black);padding:1.6rem;border-radius:var(--r);box-shadow:var(--sh);border-top:4px solid var(--gold)}
+.offer b{font-family:'Fraunces',serif;font-size:1.25rem;display:block;margin-bottom:.3rem}
+.offers .offer{background:#261d15;color:#fff;box-shadow:none}
+.offer footer{margin-top:.8rem;font-weight:700;color:var(--orange-d)}
+.about p{max-width:680px;font-size:1.1rem}
+
+.foot{background:var(--black);color:#ddd;padding:3.5rem 5% 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.foot h3{color:var(--gold);margin-bottom:.6rem}
+.foot a{text-decoration:none;color:#fff}
+.foot a:hover{color:var(--gold)}
+.copy{grid-column:1/-1;border-top:1px solid #333;padding-top:1.2rem;font-size:.85rem;opacity:.7}
+
+.fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;width:62px;height:62px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 10px 25px rgba(232,89,12,.5);transition:.2s}
+.fab:hover{transform:scale(1.08)}
+.fab b,.cart-btn b{font-size:.8rem}
+.fab b{position:absolute;top:-4px;right:-4px;background:var(--black);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center}
+.fab.bump,.cart-btn.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.25)}}
+.totop{position:fixed;left:1.2rem;bottom:1.2rem;z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);cursor:pointer;font-size:1.3rem;opacity:0;pointer-events:none;transition:.3s}
+.totop.show{opacity:1;pointer-events:auto}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:70;display:flex;flex-direction:column;transform:translateX(100%);transition:.35s}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid #eee}
+.x{background:none;border:0;font-size:1.3rem;cursor:pointer}
+.cart-items{flex:1;overflow:auto;padding:1rem 1.4rem}
+.ci{display:flex;gap:.8rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #f0e8da}
+.ci .em{width:54px;height:54px;border-radius:12px;background:#ffe3c7;display:grid;place-items:center;font-size:1.6rem;overflow:hidden}
+.ci .em img{width:100%;height:100%;object-fit:cover}
+.ci .inf{flex:1;font-size:.92rem}
+.ci .inf b{display:block}
+.ci .rm{background:none;border:0;color:#b3261e;cursor:pointer;font-size:.8rem}
+.drawer-foot{padding:1.2rem 1.4rem;border-top:1px solid #eee}
+.row{display:flex;justify-content:space-between;padding:.2rem 0}
+.row.tot{font-size:1.15rem;border-top:1px dashed #ccc;margin-top:.4rem;padding-top:.6rem}
+
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:1rem;overflow:auto}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:var(--r);padding:1.8rem;width:min(520px,100%);max-height:92vh;overflow:auto;animation:rise .35s}
+.modal-box h3{font-size:1.5rem;margin-bottom:1rem}
+.modal-box label{display:block;font-weight:500;margin:.8rem 0 .25rem;font-size:.9rem}
+.modal-box input,.modal-box textarea{width:100%;padding:.75rem 1rem;border:1.5px solid #e6dccb;border-radius:12px}
+.modal-box .err{color:#b3261e;font-size:.85rem;min-height:1.2rem}
+.sum{background:var(--cream);border-radius:14px;padding:1rem;margin:1rem 0;font-size:.92rem}
+.ok{text-align:center}
+.ok .tick{font-size:3.4rem}
+.ord{border:1px solid #eee;border-radius:14px;padding:.9rem;margin-bottom:.8rem;font-size:.9rem}
+
+.toast{position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);background:var(--black);color:#fff;padding:.7rem 1.3rem;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:820px){
+  .burger{display:block}
+  .nav nav{position:absolute;top:100%;left:0;right:0;background:var(--black);flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:.3s}
+  .nav nav.open{max-height:320px}
+  .nav nav a{padding:1rem 5%;border-top:1px solid #2b2b2b}
+  .cart-btn{display:none}
+  .sec{padding:3.5rem 5%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+  .card .ph{height:130px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<header class="nav" id="top">
+  <a href="#home" class="logo">Crave<span>Lane</span></a>
+  <nav id="menuNav">
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+    <a href="#" id="ordersLink">My Orders</a>
+  </nav>
+  <button class="cart-btn" data-open-cart aria-label="Open cart">🛒 <b id="cartCount">0</b></button>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-in">
+    <h1>Cravings? We've got you covered!</h1>
+    <p>Hot samosas, loaded fries, gourmet burgers, cold shakes. Pick your favourites, tap order, and we bring them to your door.</p>
+    <a href="#menu" class="btn">Explore Menu</a>
+    <a href="#offers" class="btn ghost">See offers</a>
+  </div>
+</section>
+
+<section class="sec" id="featured"><h2>Best sellers</h2><div class="grid" id="bestGrid"></div></section>
+
+<section class="sec offers" id="offers'><h2>Special offers</h2>
+    <div class="offer-row">
+         <div class="offer"><b>Free delivery</b><p>On orders over Ksh 1,500.</p></div>
+         <div class="offer"><b>Combo deal</b><p>Burger +fries +soda for Ksh 899.</p></div>
+         <div class="offer"><b>Sweet Sunday</b><p>Buy 2 desserts,get a cookie free.</p></div>
+    </div>
+        </section>
+
+        <section class="sec" id="menu"><h2>Our menu</h2>
+        <div class="tools">
+            <input id="search" type="search" placeholder="Search samosas,burgers, shakes..." aria-label="Search food">
+            <div class="chips" id="chips"></div>
+        </div>
+        <div class="grid" id="menuGrid"></div>
+        <p class="empty" id="empty" hidden>No match found. Try another wordor pick a different category.</p>
+        </section>
+
+        <section class="sec why"><h2>Why order from us</h2>
+          <div class="offer-row"
+        <div class="offer"><b>Fast delivery</b><p>Most orders arrive in 30-45 minutes.</p>></div>
+        <div class="offer"><b>Fresh and hot</b><p>Cooked after you order, never reheated</p></div>
+        <div class="offer"><b>Pay on delivery</b><p>Cash or M-pesa when it arrives.</p>></div>
+        <div class="offer"><b>Order in taps</b><p>Your order goes straight to our WhatsApp.</p></div>
+        </div>
+      </section>
+
+<section class="sec" id="reviews"><h2>What customers say</h2>
+  <div class="offer-row">
+    <blockquote class="offer">“The smokies and wings were still hot when they arrived. Ordering on WhatsApp was so easy.”<footer>Wanjiru, Nairobi</footer></blockquote>
+    <blockquote class="offer">“Best brownies and milkshakes in town. My office orders every Friday.”<footer>Brian, Westlands</footer></blockquote>
+    <blockquote class="offer">“Loaded fries are unreal. Delivery was quicker than promised.”<footer>Amina, Kilimani</footer></blockquote>
+  </div>
+</section>
+
+<section class="sec about" id="about"><h2>About us</h2>
+  <p>Crave Lane started as a small kitchen with one fryer and a lot of samosas. Today we make snacks, fast food, desserts and drinks fresh to order, and deliver them across the city. Every plate is made with quality ingredients and care.</p>
+  <p>>Beef samosas are crispy packed with spiced minced meat</p>
+  //most cutomers like classic hot dog, loaded fries and Pizza.
+</section>
+
+<footer class="foot" id="contact">
+  <div>
+    <h3>Contact</h3>
+    <p>📍 Moi Avenue, Nairobi<br>📞 <a id="phoneLink" href="#">+254 700 000 000</a><br>✉️ hello@cravelane.co.ke<br>🕐 Daily, 9:00am – 10:00pm</p>
+  </div>
+  <div>
+    <h3>Follow us</h3>
+    <p><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a> · <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a> · <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a> · <a href="https://x.com" target="_blank" rel="noopener">X</a></p>
+  </div>
+  <p class="copy">© 2026 Crave Lane. All rights reserved.</p>
+</footer>
+
+<button class="fab" data-open-cart aria-label="Cart">🛒<b id="fabCount">0</b></button>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><h3>Your cart</h3><button class="x" data-close>✕</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="drawer-foot">
+    <div class="row"><span>Subtotal</span><b id="cartSub">KSh 0</b></div>
+    <button class="btn full" id="checkoutBtn">Proceed to checkout</button>
+    <button class="btn ghost full dark" data-close>Continue shopping</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="modal-box" id="modalBox"></div></div>
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ========== EASY SETTINGS: edit these ========== */
+const CONFIG = {
+  whatsappNumber: "254700000000", // business number: country code + number, no "+" or spaces
+  businessName: "Crave Lane",
+  deliveryFee: 150,               // KSh
+  freeDeliveryOver: 1500          // KSh (set to 0 to disable)
+};
+/* =============================================== */
+
+// [category, name, description, price KSh, emoji, image keyword, bestseller?]
+const RAW = [
+ ["Snacks","Beef Samosas","Crispy pastry packed with spiced minced beef (3pcs)"150,"🥟","samosa",1],
+ ["Snacks","Grilled Sausages","Juicy grilled pork sausages with mustard",120,"🌭","grilled,sausage"],
+ ["Snacks","Smokies","Hot smokies with kachumbari",60,"🌭","smoked,sausage",1],
+ ["Snacks","Spring Rolls","Golden veggie rolls with sweet chilli dip (4 pcs)",200,"🥠","spring,rolls"],
+ ["Snacks","Chicken Wings","Spicy glazed wings (8pcs)"450,"🍗","chicken,wings",1],
+ ["Snacks","french Fries","Salted golden fries",200,"🍟","french,fries"],
+ ["Snacks","Potato Wedges","Seasoned oven-crisp wedges",250,"🥔","potato,wedges"],
+ ["Snacks","Chicken Nuggets","Tender crumbed nuggets (10 pcs)",350,"🍗","chicken,nuggets"],
+ ["Snacks","Mozzarella Sticks","Melty cheese sticks with marinara (6 pcs)",400,"🧀","mozzarella,sticks"],
+ ["Fast Foods","Gourmet Burger","Beef patty, cheddar, caramelised onion, house sauce",750,"🍔","gourmet,burger",1],
+ ["Fast Foods","Pizza Slice","Large slice: margherita, BBQ chicken or pepperoni",300,"🍕","pizza,slice"],
+ ["Fast Foods","Beef Shawarma","Wrapped with garlic sauce, pickles and fries",450,"🌯","shawarma"],
+ ["Fast Foods","Classic Hot Dog","Beef frank, fried onions, ketchup and mustard",350,"🌭","hotdog"],
+ ["Fast Foods","Loaded Fries","Fries with cheese sauce, chicken bits and jalapeños",550,"🍟","loaded,fries",1],
+ ["Fast Foods","Chicken Wrap","Grilled chicken, lettuce and creamy sauce",400,"🌯","chicken,wrap"],
+ ["Sweet Treats","Glazed Doughnuts","Fluffy doughnuts, choice of glaze (2 pcs)",200,"🍩","doughnut"],
+ ["Sweet Treats","Cupcakes","Vanilla or chocolate with buttercream (2 pcs)",300,"🧁","cupcake"],
+ ["Sweet Treats","Pancakes","Stack of 3 with honey and butter",350,"🥞","pancakes"],
+ ["Sweet Treats","Waffles","Crisp waffle with chocolate drizzle",400,"🧇","waffles"],
+ ["Sweet Treats","Cookies","Chunky choc-chip cookies (3 pcs)",250,"🍪","cookies"],
+ ["Sweet Treats","Chocolate Brownie","Fudgy brownie with a gooey centre",250,"🍫","chocolate,brownie",1],
+ ["Sweet Treats","Ice Cream","Two scoops, choose your flavours",300,"🍨","ice,cream"],
+ ["Sweet Treats","Cheesecake","Creamy New York-style slice with berry sauce",450,"🍰","cheesecake"],
+ ["Drinks","Fresh Juice","Passion, mango or orange, squeezed fresh",200,"🍹","fresh,juice"],
+ ["Drinks","Milkshake","Thick shake: vanilla, chocolate or strawberry",350,"🥤","milkshake",1],
+ ["Drinks","Smoothie","Banana, mango and yoghurt blend",300,"🥭","smoothie"],
+ ["Drinks","Iced Coffee","Cold-brew over ice with milk",280,"🧋","iced,coffee"],
+ ["Drinks","Soft Drink","Coke, Fanta or Sprite (500ml)",80,"🥫","soda,cola"]
+];
+const ITEMS = RAW.map((r,i)=>({id:i,cat:r[0],name:r[1],desc:r[2],price:r[3],emoji:r[4],kw:r[5],best:!!r[6]}));
+const CATS = ["All",...new Set(ITEMS.map(i=>i.cat))];
+
+const $ = s => document.querySelector(s);
+const money = n => "KSh " + n.toLocaleString("en-KE");
+const store = (k,v) => { try { if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); } catch(e){ return null; } };
+
+let cart = store("cl_cart") || {};
+let orders = store("cl_orders") || [];
+let cat = "All", term = "";
+const picks = {}; // quantity chosen on each card before adding
+
+// ---------- rendering ----------
+function imgHtml(it){
+  const src = `https://loremflickr.com/480/360/${it.kw}?lock=${it.id+10}`;
+  return `<img src="${src}" alt="${it.name}" loading="lazy" onerror="this.parentNode.textContent='${it.emoji}'">`;
+}
+function card(it){
+  return `<article class="card">${it.best?'<span class="badge">Best seller</span>':''}
+  <div class="ph">${imgHtml(it)}</div>
+  <div class="bd"><h3>${it.name}</h3><p>${it.desc}</p><div class="price">${money(it.price)}</div>
+  <div class="buy"><div class="qty"><button data-q="-1" data-id="${it.id}" aria-label="Less">−</button><span data-qs="${it.id}">${picks[it.id]||1}</span><button data-q="1" data-id="${it.id}" aria-label="More">+</button></div>
+  <button class="add" data-add="${it.id}">Add to cart</button></div></div></article>`;
+}
+function renderMenu(){
+  const list = ITEMS.filter(i => (cat==="All"||i.cat===cat) && (i.name+i.desc+i.cat).toLowerCase().includes(term));
+  $("#menuGrid").innerHTML = list.map(card).join("");
+  $("#empty").hidden = list.length>0;
+}
+function renderChips(){
+  $("#chips").innerHTML = CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join("");
+}
+function totals(){
+  const sub = Object.entries(cart).reduce((s,[id,q])=>s+ITEMS[id].price*q,0);
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  const fee = sub===0 ? 0 : (CONFIG.freeDeliveryOver && sub>=CONFIG.freeDeliveryOver ? 0 : CONFIG.deliveryFee);
+  return {sub,count,fee,total:sub+fee};
+}
+function renderCart(){
+  const t = totals();
+  $("#cartCount").textContent = $("#fabCount").textContent = t.count;
+  $("#cartSub").textContent = money(t.sub);
+  const ids = Object.keys(cart);
+  $("#cartItems").innerHTML = ids.length ? ids.map(id=>{
+    const it = ITEMS[id], q = cart[id];
+    return `<div class="ci"><div class="em">${imgHtml(it)}</div><div class="inf"><b>${it.name}</b>${money(it.price)} each<br><button class="rm" data-rm="${id}">Remove</button></div>
+    <div class="qty"><button data-cq="-1" data-id="${id}" aria-label="Less">−</button><span>${q}</span><button data-cq="1" data-id="${id}" aria-label="More">+</button></div></div>`;
+  }).join("") : `<p class="empty">Your cart is empty. Add something tasty from the menu.</p>`;
+  store("cl_cart", cart);
+}
+
+// ---------- cart actions ----------
+function addToCart(id, n){
+  cart[id] = (cart[id]||0) + n;
+  renderCart(); toast(`${n} × ${ITEMS[id].name} added`);
+  [".fab",".cart-btn"].forEach(s=>{const e=$(s); e.classList.remove("bump"); void e.offsetWidth; e.classList.add("bump");});
+}
+function changeCart(id, d){ cart[id] += d; if(cart[id]<=0) delete cart[id]; renderCart(); }
+
+// ---------- UI helpers ----------
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1800); }
+function openDrawer(){ $("#drawer").classList.add("open"); $("#overlay").classList.add("show"); }
+function closeAll(){ $("#drawer").classList.remove("open"); $("#modal").classList.remove("open"); $("#overlay").classList.remove("show"); }
+function openModal(html){ $("#modalBox").innerHTML = html; $("#drawer").classList.remove("open"); $("#modal").classList.add("open"); $("#overlay").classList.add("show"); }
+
+// ---------- checkout ----------
+function openCheckout(){
+  const t = totals();
+  if(!t.count){ toast("Your cart is empty"); return; }
+  const lines = Object.entries(cart).map(([id,q])=>`<div class="row"><span>${q} × ${ITEMS[id].name}</span><span>${money(ITEMS[id].price*q)}</span></div>`).join("");
+  const saved = store("cl_cust") || {};
+  openModal(`<h3>Checkout</h3>
+  <div class="sum">${lines}<div class="row"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+  <div class="row"><span>Delivery fee</span><span>${t.fee?money(t.fee):"Free"}</span></div>
+  <div class="row tot"><b>Total</b><b>${money(t.total)}</b></div></div>
+  <label for="cName">Full name</label><input id="cName" autocomplete="name" value="${saved.name||""}">
+  <label for="cPhone">Phone number</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" value="${saved.phone||""}">
+  <label for="cLoc">Delivery location</label><input id="cLoc" placeholder="Estate, street, building" value="${saved.loc||""}">
+  <label for="cNote">Delivery instructions (optional)</label><textarea id="cNote" rows="2" placeholder="e.g. Call when you arrive"></textarea>
+  <p class="err" id="err"></p>
+  <button class="btn full" id="placeBtn">Place order on WhatsApp</button>
+  <button class="btn ghost dark full" data-close>Back to cart</button>`);
+}
+function placeOrder(){
+  const name=$("#cName").value.trim(), phone=$("#cPhone").value.trim(), loc=$("#cLoc").value.trim(), note=$("#cNote").value.trim();
+  const err = $("#err");
+  if(name.length<2){ err.textContent="Enter your full name."; return; }
+  if(!/^\+?[\d\s-]{9,15}$/.test(phone)){ err.textContent="Enter a valid phone number, e.g. 0712 345 678."; return; }
+  if(loc.length<3){ err.textContent="Tell us where to deliver."; return; }
+  const t = totals();
+  const items = Object.entries(cart).map(([id,q])=>({name:ITEMS[id].name,qty:q,price:ITEMS[id].price}));
+  const order = {no:"CL"+Date.now().toString().slice(-6), date:new Date().toLocaleString("en-KE"), name,phone,loc,note,items,fee:t.fee,total:t.total};
+  store("cl_cust",{name,phone,loc});
+  orders.unshift(order); store("cl_orders",orders);
+
+  const msg = [`*New order: ${CONFIG.businessName}* (#${order.no})`,"",
+    `*Name:* ${name}`,`*Phone:* ${phone}`,`*Delivery location:* ${loc}`, note?`*Instructions:* ${note}`:"", "", "*Items:*",
+    ...items.map(i=>`• ${i.qty} × ${i.name} @ ${money(i.price)} = ${money(i.qty*i.price)}`), "",
+    `Delivery fee: ${t.fee?money(t.fee):"Free"}`,`*Total: ${money(t.total)}*`].filter((l,i,a)=>!(l===""&&a[i-1]==="")).join("\n");
+  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+
+  cart = {}; renderCart();
+  openModal(`<div class="ok"><div class="tick">✅</div><h3>Order placed!</h3>
+  <p>Order number <b>#${order.no}</b></p>
+  <div class="sum" style="text-align:left">${items.map(i=>`<div class="row"><span>${i.qty} × ${i.name}</span><span>${money(i.qty*i.price)}</span></div>`).join("")}
+  <div class="row tot"><b>Total</b><b>${money(order.total)}</b></div></div>
+  <p>Estimated delivery: <b>30–45 minutes</b>. Pay on delivery.</p>
+  <p style="margin:.8rem 0;font-size:.9rem">If WhatsApp didn't open, tap the button below to send your order.</p>
+  <a class="btn full" href="${url}" target="_blank" rel="noopener">Send order on WhatsApp</a>
+  <button class="btn ghost dark full" data-close>Done</button></div>`);
+  window.open(url, "_blank");
+}
+
+// ---------- my orders ----------
+function showOrders(){
+  openModal(`<h3>My orders</h3>` + (orders.length ? orders.map(o=>`<div class="ord"><b>#${o.no}</b> · ${o.date}<br>${o.items.map(i=>`${i.qty} × ${i.name}`).join(", ")}<br><b>${money(o.total)}</b> · ${o.loc}</div>`).join("") : `<p class="empty">No orders yet. Your orders on this device will show here.</p>`)
+   + `<button class="btn full" data-close>Close</button>`);
+}
+
+// ---------- events ----------
+document.addEventListener("click", e=>{
+  const t = e.target.closest("button,a"); if(!t) return;
+  if(t.dataset.cat){ cat=t.dataset.cat; renderChips(); renderMenu(); }
+  else if(t.dataset.q){ const id=t.dataset.id; picks[id]=Math.max(1,Math.min(20,(picks[id]||1)+ +t.dataset.q)); syncQty(id); }
+  else if(t.dataset.add){ const id=t.dataset.add; addToCart(+id, picks[id]||1); picks[id]=1; syncQty(id); }
+  else if(t.dataset.cq){ changeCart(t.dataset.id, +t.dataset.cq); }
+  else if(t.dataset.rm){ delete cart[t.dataset.rm]; renderCart(); }
+  else if("openCart" in t.dataset){ openDrawer(); }
+  else if("close" in t.dataset){ closeAll(); }
+  else if(t.id==="checkoutBtn"){ openCheckout(); }
+  else if(t.id==="placeBtn"){ placeOrder(); }
+  else if(t.id==="ordersLink"){ e.preventDefault(); $("#menuNav").classList.remove("open"); showOrders(); }
+  else if(t.id==="burger"){ $("#menuNav").classList.toggle("open"); }
+  else if(t.id==="totop"){ window.scrollTo({top:0,behavior:"smooth"}); }
+  else if(t.closest("#menuNav")){ $("#menuNav").classList.remove("open"); }
+});
+$("#overlay").addEventListener("click", closeAll);
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeAll(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAll(); });
+$("#search").addEventListener("input", e=>{ term=e.target.value.trim().toLowerCase(); renderMenu(); });
+window.addEventListener("scroll", ()=> $("#totop").classList.toggle("show", scrollY>600), {passive:true});
+
+// keep the quantity number in sync when the same item shows in two grids
+//keep the beef samosa crispy packed with spiced minced meat
+//The chicken wings to be spicy glazed
+function syncQty(id){ document.querySelectorAll(`[data-qs="${id}"]`).forEach(s=>s.textContent=picks[id]||1); }
+
+// ---------- init ----------
+$("#bestGrid").innerHTML = ITEMS.filter(i=>i.best).map(card).join("");
+$("#phoneLink").href = "tel:+" + CONFIG.whatsappNumber;
+$("#phoneLink").textContent = "+" + CONFIG.whatsappNumber;
+renderChips(); renderMenu(); renderCart();
+
+</script>
+</body>
+</html>
